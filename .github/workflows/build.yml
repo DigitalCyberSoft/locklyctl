@@ -23,8 +23,8 @@ jobs:
         python: ["3.10", "3.13"]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: pip install ".[dev]" pyflakes
@@ -48,8 +48,8 @@ jobs:
             asset: locklyctl-macos.zip
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install
@@ -64,7 +64,7 @@ jobs:
       - name: Package (macOS)
         if: runner.os == 'macOS'
         run: ditto -c -k --keepParent dist/locklyctl.app ${{ matrix.asset }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
           path: ${{ matrix.asset }}
@@ -73,8 +73,8 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install briefcase==0.4.7
@@ -85,7 +85,7 @@ jobs:
           briefcase create android --no-input
           briefcase package android --packaging-format debug-apk --no-input
           cp dist/*.apk locklyctl-android.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: locklyctl-android.apk
           path: locklyctl-android.apk
@@ -94,8 +94,8 @@ jobs:
     needs: test
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install briefcase==0.4.7
@@ -127,11 +127,11 @@ jobs:
           mkdir -p ipa/Payload
           cp -R "$app" ipa/Payload/
           (cd ipa && zip -qry ../locklyctl-ios-unsigned.ipa Payload)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: locklyctl-ios-simulator.zip
           path: locklyctl-ios-simulator.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: locklyctl-ios-unsigned.ipa
           path: locklyctl-ios-unsigned.ipa
@@ -143,7 +143,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
